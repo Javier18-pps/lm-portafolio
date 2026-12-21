@@ -1,0 +1,173 @@
+/* ==========================================================
+   BiciRuta · Posicionamiento (UT 7)
+   Escribe aquí TODAS las reglas de esta práctica.
+   No modifiques estilos.css (es la hoja de la práctica 06).
+   ----------------------------------------------------------
+   ORDEN DE CAPAS (z-index) — de abajo a arriba:
+     capa 0  · contenido normal (main, tarjetas)  → z-index: auto
+     capa 1  · insignias, dentro de cada .foto     → z-index: 1
+               (solo compiten dentro de su tarjeta)
+     capa 20 · cabecera sticky (con el carrito y su
+               panel dentro de su contexto)         → z-index: 20
+     capa 30 · aviso de cookies fixed               → z-index: 30
+   Valores separados de 10 en 10 para poder meter capas
+   intermedias sin renumerar. Nada de 9999.
+   ========================================================== */
+
+/* Fase 1 · display y overflow ----------------------------- */
+
+/* Franja de categorías: una sola línea con scroll horizontal */
+.categorias ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.75rem 1.5rem;
+  background-color: #f4ead8;
+  white-space: nowrap; /* impide que los <li> salten de línea */
+  overflow-x: auto; /* si no caben, aparece desplazamiento horizontal */
+}
+.categorias li {
+  display: inline-block; /* en fila, pero respetando padding y márgenes */
+  margin-right: 0.5rem;
+}
+.categorias a {
+  display: inline-block; /* «píldora»: el padding vertical sí ocupa sitio */
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background-color: #152a1d;
+  color: #f4ead8; /* 12,8:1 */
+  font-weight: 600;
+  text-decoration: none;
+}
+.categorias a:hover {
+  background-color: #1f5c34;
+}
+
+/* Descripciones en una línea con puntos suspensivos */
+.descripcion {
+  white-space: nowrap; /* 1) todo en una línea */
+  overflow: hidden; /* 2) lo que sobra no se ve */
+  text-overflow: ellipsis; /* 3) el corte se marca con «…» */
+}
+
+/* Producto agotado: ni se ve ni deja hueco (sale del flujo) */
+.producto.agotado {
+  display: none;
+}
+
+/* Fase 2 · cabecera fija ---------------------------------- */
+.cabecera {
+  position: sticky; /* ocupa su sitio y se pega al llegar a top: 0 */
+  top: 0;
+  z-index: 20; /* el contenido pasa por debajo al desplazarse */
+}
+.cabecera > img {
+  width: 160px;
+  height: auto;
+}
+
+/* Fase 3 · insignias y panel del carrito ------------------ */
+
+/* La .foto pasa a ser el contenedor de referencia de la insignia */
+/* .foto {
+  position: relative;
+}
+*/
+.insignia {
+  position: absolute; /* sale del flujo; se coloca respecto a .foto */
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px; /* píldora */
+  background-color: #8c3f0d;
+  color: #ffffff; /* 7,4:1 */
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* El carrito, en la esquina superior derecha de la cabecera
+   (la cabecera es sticky → ya está posicionada → sirve de referencia) */
+.carrito {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+.carrito summary {
+  cursor: pointer;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background-color: #e6945a;
+  color: #152a1d; /* 6,3:1 */
+  font-weight: 700;
+}
+.carrito summary:focus-visible {
+  outline: 3px solid #f4ead8;
+  outline-offset: 2px;
+}
+
+/* El panel flota debajo del botón: su referencia es el propio <details> */
+.panel-carrito {
+  position: absolute;
+  top: calc(100% + 0.5rem); /* justo debajo, con medio rem de aire */
+  right: 0;
+  width: 16rem;
+  padding: 1rem;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.panel-carrito p {
+  margin: 0 0 0.5rem;
+}
+.panel-carrito ul {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+}
+
+/* Fase 4 · z-index y aviso de cookies --------------------- */
+.cookies {
+  position: fixed; /* respecto a la ventana */
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 30; /* por encima de la cabecera (20) */
+  padding: 1rem 1.5rem;
+  background-color: #152a1d;
+  color: #f4ead8;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+.cookies p {
+  margin: 0;
+}
+.cookies .boton {
+  margin-left: 0.5rem;
+  background-color: #e6945a;
+  color: #152a1d;
+}
+
+/* Hueco al final para que el aviso no tape el texto del pie */
+.pie {
+  padding-bottom: 8rem;
+}
+
+/* Fase 5 · elemento oculto con sentido -------------------- */
+/* Aviso que solo tiene sentido en papel: oculto en pantalla, visible al imprimir */
+.solo-imprimir {
+  display: none;
+}
+@media print {
+  .solo-imprimir {
+    display: block;
+    font-style: italic;
+    padding: 0 1.5rem;
+  }
+  .cookies,
+  .carrito,
+  .categorias {
+    display: none;
+  } /* en papel no aportan nada */
+  .cabecera {
+    position: static;
+  } /* en papel no hay scroll */
+}
