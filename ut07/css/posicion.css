@@ -68,10 +68,10 @@
 /* Fase 3 · insignias y panel del carrito ------------------ */
 
 /* La .foto pasa a ser el contenedor de referencia de la insignia */
-/* .foto {
+.foto {
   position: relative;
 }
-*/
+
 .insignia {
   position: absolute; /* sale del flujo; se coloca respecto a .foto */
   top: 0.5rem;
